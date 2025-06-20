@@ -14,6 +14,17 @@ Operand :
     Identifier 
     Expression
 ```
+Operator Binding Powers
+|LBP|Operator|Description|RBP|
+|---|--------|--------|---|
+||int|type declaration prefix operators|34|
+|32|= += -= <br/> *= /=|assignment operators|4|
+|30|++ --|postfix inc/dec operators||
+||++ --|prefix inc/dec operators|28|
+|26|* /|infix mult/div operators|27|
+|24|+ -|infix add/sub operators|25|
+|20|< <= <br/> > >=|comparision operators|21|
+|18|== !=|equality operators|19|
 
   
 
