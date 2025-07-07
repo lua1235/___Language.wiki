@@ -17,6 +17,7 @@ Operand :
 Operator Binding Powers
 |LBP|Operator|Description|RBP|
 |---|--------|--------|---|
+|36|()|function operator||
 ||int|type declaration prefix operators|34|
 |32|= += -= <br/> *= /=|assignment operators|4|
 |30|++ --|postfix inc/dec operators||
