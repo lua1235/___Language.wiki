@@ -5,16 +5,43 @@ Syntactic components will be described in the form `component : definition`. Alt
 # Lexical Elements
 TODO
 # Statements 
-A ___ program is a sequence of statements executed in order. Each statement contains one or more expressions. The different statement types are as follows.
+A ___ program is a single statement. Each statement contains one expression, and potentially another statement or expression to execute after that one.
 <pre>
-Expression_Statement : Expression; 
-If_Statement : <b>if</b>(BooleanExpression) Expression [[<b>else</b> Expression]];
-While_Statement : <b>while</b>(BooleanExpression) Expression;
+Statement : 
+    Empty
+    Expression;Expression
+    Expression;Statement
 </pre>
+A statement evaluates to the value of the following statement or expression. The empty statement evaluates to 0.
 # Expressions
-Expressions are a valid sequence of operators and operands that represent some combination of computation, assignment, and declaration.
+Expressions are a valid sequence of operators and operands that represent some combination of computation, assignment, and declaration. Expressions can evaluate to a value.
+
+<pre>
+Expression:
+    Constant
+    Identifier
+    Prefix_Expression
+    Postfix_Expression
+    Infix_Expression
+    Paren_Expression
+    Scope_Expression
+    If_Expression
+    While_Expression
+</pre>
+## If Expressions
+<pre>
+If_Expression : <b>if(</b>BooleanExpression<b>)</b> Expression [[<b>else</b> Expression]]
+</pre>
+## While Expressions
+<pre>
+While_Expression : <b>while(</b>BooleanExpression<b>)</b> Expression
+</pre>
 ## Scope Expressions and Parentheses Expressions
-Scopes and Parentheses are expressions that are evaluated with high priority in statements. A parenthesis contains a single expression, and evaluates to the value of that expression. Scopes contain
+A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0. A scope expression contains a statement and evaluates to the value of that statement.
+<pre>
+Paren_Expression : <b>(</b>Expression<b>)</b>
+Scope_Expression : <b>{</b>Statement<b>}</b>
+</pre>
 # Operators
 Operators take a fixed number of operands and perform a computation, assignment, or declaration. An operator can be either prefix, infix, or postfix. Each operator has a left and right binding power, which determines evaluation order and associativity.   
 ```
