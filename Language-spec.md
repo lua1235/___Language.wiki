@@ -5,7 +5,7 @@ Syntactic components will be described in the form `component : definition`. Alt
 # Lexical Elements
 TODO
 # Statements 
-A ___ program is a single statement. Each statement contains one expression, and potentially another statement or expression to execute after that one.
+A ___ program is a single statement. Each nonempty statement contains one expression and the next statement or expression to execute after that one.
 <pre>
 Statement : 
     Empty
