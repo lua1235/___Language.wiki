@@ -32,16 +32,17 @@ Expression:
 <pre>
 If_Expression : <b>if(</b>BooleanExpression<b>)</b> Expression [[<b>else</b> Expression]]
 </pre>
+If expressions evaluate to the value of the expression that follows ```if(BooleanExpression)``` if the boolean expression evaluates to true. If the boolean expression evaluates to false, it evaluates to the expression following the optional else, if present, or zero, if not present. Both the true branch and the false branch must have the same type. 
 ## While Expressions
 <pre>
 While_Expression : <b>while(</b>BooleanExpression<b>)</b> Expression
 </pre>
 ## Scope Expressions and Parentheses Expressions
-A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0. A scope expression contains a statement and evaluates to the value of that statement.
 <pre>
 Paren_Expression : <b>(</b>Expression<b>)</b>
 Scope_Expression : <b>{</b>Statement<b>}</b>
 </pre>
+A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0. A scope expression contains a statement and evaluates to the value of the inner statement.
 # Operators
 Operators take a fixed number of operands and perform a computation, assignment, or declaration. An operator can be either prefix, infix, or postfix. Each operator has a left and right binding power, which determines evaluation order and associativity.   
 ```
