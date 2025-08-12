@@ -5,14 +5,15 @@ Syntactic components will be described in the form `component : definition`. Alt
 # Lexical Elements
 TODO
 # Statements 
-A ___ program is a single statement. Each nonempty statement contains one expression and the next statement or expression to execute after that one. An empty statement contains no expression or next expression, and corresponds to the empty program.
+A ___ program is a single statement. Each non-empty statement contains one expression and optionally another statement following a semicolon. The semicolon guarantees that the expression to its left is evaluated before the statement to its right.
 <pre>
 Statement : 
     Empty
-    Expression;Expression
+    Expression
     Expression;Statement
 </pre>
-A statement evaluates to the value of the following statement or expression. The empty statement evaluates to 0.
+To evaluate a non-empty statement, the expression is evaluated first. If there is no following statement, the value of the expression is returned as the value of the statement. Otherwise, evaluate the following statement and return its value. The empty statement evaluates to 0
+
 # Expressions
 Expressions are a valid sequence of operators and operands that represent some combination of computation, assignment, and declaration. Expressions can evaluate to a value.
 
@@ -32,17 +33,32 @@ Expression:
 <pre>
 If_Expression : <b>if(</b>BooleanExpression<b>)</b> Expression [[<b>else</b> Expression]]
 </pre>
-If expressions evaluate to the value of the expression that follows ```if(BooleanExpression)``` if the boolean expression evaluates to true. If the boolean expression evaluates to false, it evaluates to the expression following the optional else, if present, or zero, if not present. Both the true branch and the false branch must have the same type. 
+If expressions evaluate to the value of the expression that follows ```if(BooleanExpression)``` if the boolean expression evaluates to true. If the boolean expression evaluates to false, it evaluates to the expression following the optional else, if present, or zero, if not present. Both the true branch and the false branch must evaluate to the same type. 
 ## While Expressions
 <pre>
 While_Expression : <b>while(</b>BooleanExpression<b>)</b> Expression
 </pre>
-## Scope Expressions and Parentheses Expressions
+## Parentheses Expressions
 <pre>
 Paren_Expression : <b>(</b>Expression<b>)</b>
+</pre>
+A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0.
+## Scope Expressions
+<pre>
 Scope_Expression : <b>{</b>Statement<b>}</b>
 </pre>
-A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0. A scope expression contains a statement and evaluates to the value of the inner statement.
+A scope expression contains a statement and evaluates to the value of the inner statement. A scope may read but not modify any variables in its enclosing scope. In cases where some form of interaction with the enclosing scope is necessary, a value should be returned from the scope as below. This ensures that all changes to the value of a variable happen in the scope it exists in, improving code clarity. 
+<pre>
+...
+int i = 567;
+while(i < 10) i = {
+  foo(i);
+  if(i % 2 == 0) 
+    i / 2 
+  else 
+    i * 3 + 1
+}
+</pre>
 # Operators
 Operators take a fixed number of operands and perform a computation, assignment, or declaration. An operator can be either prefix, infix, or postfix. Each operator has a left and right binding power, which determines evaluation order and associativity.   
 ```
