@@ -4,6 +4,10 @@ Specification of the ___ language. ___ is a low-level programming language inspi
 Syntactic components will be described in the form `component : definition`. Alternative definitions are provided on separate lines. Optional symbols will be surrounded by [[]] as follows `[[optional]]`.
 # Lexical Elements
 TODO
+# Variables and Memory
+A variable holds a value of a specific type. Each variable belongs to the scope it is declared in and can only be modified within said scope. Unlike most other languages, variables are considered separate from addressable memory and, therefore, cannot be pointed to. The only way to access the value stored by a variable is by using the identifier bound to that variable. An identifier may map to at most one variable in each scope.
+
+Values can also be stored in either stack or heap memory, and referred to through a pointer to that memory. 
 # Statements 
 A ___ program is a single statement. Each non-empty statement contains one expression and optionally another statement following a semicolon. The semicolon guarantees that the expression to its left is evaluated before the statement to its right.
 <pre>
@@ -48,6 +52,8 @@ A parenthesis expression contains an inner expression and evaluates to the value
 Scope_Expression : <b>{</b>Statement<b>}</b>
 </pre>
 A scope expression contains a statement and evaluates to the value of the inner statement. A scope may read but not modify any variables in its enclosing scope. In cases where some form of interaction with the enclosing scope is necessary, a value should be returned from the scope as below. This ensures that all changes to the value of a variable happen in the scope it exists in, improving code clarity. 
+
+If an identifier could refer to either a variable in the current scope or the enclosing scope, it will resolve to the variable in the current scope. That is, the variable from the enclosing scope is shadowed.
 <pre>
 ...
 int i = 567;
