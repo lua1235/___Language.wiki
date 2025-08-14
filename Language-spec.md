@@ -57,8 +57,9 @@ If an identifier could refer to either a variable in the current scope or the en
 <pre>
 ...
 int i = 567;
-while(i < 10) i = {
-  foo(i);
+while(i != 1) i = {
+  int p = i;
+  print(p);
   if(i % 2 == 0) 
     i / 2 
   else 
