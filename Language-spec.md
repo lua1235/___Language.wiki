@@ -1,20 +1,18 @@
 # Introduction
-Specification of the ___ language. ___ is a low-level programming language inspired by C. It is strongly typed and does not have a garbage collector.
+Specification of the ___ language. ___ is an expression-based programming language inspired by C. It is strongly typed and does not have a garbage collector.
 # Notation
 Syntactic components will be described in the form `component : definition`. Alternative definitions are provided on separate lines. Optional symbols will be surrounded by [[]] as follows `[[optional]]`.
 # Lexical Elements
 TODO
 # Variables and Memory
-A variable holds a value of a specific type. Each variable belongs to the scope it is declared in and can only be modified within said scope. Unlike most other languages, variables are considered separate from addressable memory and, therefore, cannot be pointed to. The only way to access the value stored by a variable is by using the identifier bound to that variable. An identifier may map to at most one variable in each scope.
+A variable holds a value of a specific type. Each variable belongs to the scope it is declared in and can only be modified within said scope. The only way to access the value stored by a variable is by using the identifier bound to that variable. An identifier may map to at most one variable in each scope.
 
 Values can also be stored in either stack or heap memory, and referred to through a pointer to that memory. 
-# Statements 
-A ___ program is a single statement. Each non-empty statement contains one expression and optionally another statement following a semicolon. The semicolon guarantees that the expression to its left is evaluated before the statement to its right.
+# The sequencing operator
+A ___ program is a single expression. The semicolon, or sequencing operator, is a binary operator that guarantees the expression to its left is evaluated before the expression to its right. The result of the sequencing operator is the result of the right hand side expression. The sequencing operator has the lowest precedence of all operators.
 <pre>
-Statement : 
-    Empty
-    Expression
-    Expression;Statement
+Sequencing Expression :
+   Expression ; Expression
 </pre>
 To evaluate a non-empty statement, the expression is evaluated first. If there is no following statement, the value of the expression is returned as the value of the statement. Otherwise, evaluate the following statement and return its value. The empty statement evaluates to 0
 
