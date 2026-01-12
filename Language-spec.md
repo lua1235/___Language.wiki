@@ -9,25 +9,24 @@ A variable holds a value of a specific type. Each variable belongs to the scope 
 
 Values can also be stored in either stack or heap memory, and referred to through a pointer to that memory. 
 # The sequencing operator
-A ___ program is a single expression. The semicolon, or sequencing operator, is a binary operator that guarantees the expression to its left is evaluated before the expression to its right. The result of the sequencing operator is the result of the right hand side expression. The sequencing operator has the lowest precedence of all operators.
+A ___ program is a single expression. The semicolon, or sequencing operator, is a binary operator that guarantees the expression to its left is evaluated before the expression to its right, and is what allows sequential behavior. The result of the sequencing operator is the result of the right hand side expression. The sequencing operator has the lowest precedence of all operators.
 <pre>
 Sequencing Expression :
    Expression ; Expression
 </pre>
-To evaluate a non-empty statement, the expression is evaluated first. If there is no following statement, the value of the expression is returned as the value of the statement. Otherwise, evaluate the following statement and return its value. The empty statement evaluates to 0
 
 # Expressions
-Expressions are a valid sequence of operators and operands that represent some combination of computation, assignment, and declaration. Expressions can evaluate to a value.
+Expressions are a valid sequence of operators and operands that represent some combination of computation, assignment, and declaration. Expressions always evaluate to a value.
 
 <pre>
 Expression:
+    Empty
     Constant
     Identifier
     Prefix_Expression
     Postfix_Expression
     Infix_Expression
     Paren_Expression
-    Scope_Expression
     If_Expression
     While_Expression
 </pre>
@@ -45,24 +44,8 @@ While_Expression : <b>while(</b>BooleanExpression<b>)</b> Expression
 Paren_Expression : <b>(</b>Expression<b>)</b>
 </pre>
 A parenthesis expression contains an inner expression and evaluates to the value of that expression. Empty parentheses evaluate to 0.
-## Scope Expressions
-<pre>
-Scope_Expression : <b>{</b>Statement<b>}</b>
-</pre>
-A scope expression contains a statement and evaluates to the value of the inner statement. A scope may read but not modify any variables in its enclosing scope. In cases where some form of interaction with the enclosing scope is necessary, a value should be returned from the scope as below. This ensures that all changes to the value of a variable happen in the scope it exists in, improving code clarity. 
 
-If an identifier could refer to either a variable in the current scope or the enclosing scope, it will resolve to the variable in the current scope. That is, the variable from the enclosing scope is shadowed.
-<pre>
-...
-int i = 567;
-while(i != 1) i = {
-  int p = i;
-  print(p);
-  if(i % 2 == 0) 
-    i / 2 
-  else 
-    i * 3 + 1
-}
+
 </pre>
 # Operators
 Operators take a fixed number of operands and perform a computation, assignment, or declaration. An operator can be either prefix, infix, or postfix. Each operator has a left and right binding power, which determines evaluation order and associativity.   
@@ -84,6 +67,22 @@ Operator Binding Powers
 |24|+ -|infix add/sub operators|25|
 |20|< <= <br/> > >=|comparision operators|21|
 |18|== !=|equality operators|19|
+
+# The Assignment Operator and Scoping
+The right hand side expression of the assignment operator belongs to a new scope. A scope may read but not modify any variables in its enclosing scope. This ensures that all changes to the value of a variable happen in the scope it exists in, improving code clarity.
+
+If an identifier could refer to either a variable in the current scope or the enclosing scope, it will resolve to the variable in the current scope. That is, the variable from the enclosing scope is shadowed.
+<pre>
+...
+int i = 567;
+while(i != 1) i = (
+  int p = i;
+  print(p);
+  if(i % 2 == 0) 
+    i / 2 
+  else 
+    i * 3 + 1
+)
 
 
   
